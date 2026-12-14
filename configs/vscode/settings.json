@@ -48,6 +48,39 @@
   // === Window ===
   "window.newWindowProfile": "Default",
 
+  // === Rust: reading ===
+  "rust-analyzer.check.command": "clippy",
+  "rust-analyzer.inlayHints.typeHints.enable": true,
+  "rust-analyzer.inlayHints.chainingHints.enable": true,
+  "rust-analyzer.inlayHints.parameterHints.enable": true,
+  "rust-analyzer.inlayHints.closureReturnTypeHints.enable": "with_block",
+  "rust-analyzer.inlayHints.lifetimeElisionHints.enable": "skip_trivial",
+  "rust-analyzer.inlayHints.closingBraceHints.minLines": 25,
+  "rust-analyzer.inlayHints.maxLength": 30,
+  "rust-analyzer.lens.references.adt.enable": true,
+  "rust-analyzer.lens.references.trait.enable": true,
+  "rust-analyzer.lens.references.method.enable": true,
+  "rust-analyzer.lens.implementations.enable": true,
+  "rust-analyzer.hover.actions.references.enable": true,
+  "rust-analyzer.hover.memoryLayout.enable": true,
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.rulers": [100],
+    "editor.semanticHighlighting.enabled": true,
+  },
+  "errorLens.enabledDiagnosticLevels": ["error", "warning"],
+
+  // === Rust: debugging (CodeLLDB) ===
+  // ▶ Run | ⚙ Debug lenses above main/#[test] launch CodeLLDB — no launch.json needed
+  "rust-analyzer.debug.engine": "vadimcn.vscode-lldb",
+  "rust-analyzer.runnables.extraEnv": { "RUST_BACKTRACE": "1" },
+  "lldb.launch.sourceLanguages": ["rust"], // enables "Rust: on panic" breakpoint
+  "lldb.dereferencePointers": true,
+  "lldb.displayFormat": "auto",
+  "lldb.showDisassembly": "auto",
+  "debug.inlineValues": "on",
+  "debug.showBreakpointsInOverviewRuler": true,
+
   // === Language-specific ===
   "[jsonc]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",

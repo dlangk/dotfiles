@@ -1,0 +1,15 @@
+{
+	"bootstrapped": true,
+	"installed_packages":
+	[
+		"LiveReload",
+		"LSP",
+		"LSP-marksman",
+		"MarkdownEditing",
+		"MarkdownPreview",
+		"Package Control",
+	],
+	"in_process_packages":
+	[
+	],
+}

@@ -1,0 +1,21 @@
+{
+	"clients": {
+		// Harper — local, offline grammar checker (brew install harper)
+		"harper-ls": {
+			"enabled": true,
+			// Absolute path: Sublime launched from the Dock doesn't see Homebrew's PATH
+			"command": ["/opt/homebrew/bin/harper-ls", "--stdio"],
+			// Prose only — not source-code comments
+			"selector": "text.html.markdown | text.plain | text.git.commit",
+			"settings": {
+				"harper-ls": {
+					"dialect": "American",
+					"diagnosticSeverity": "hint",
+					"linters": {
+						"SpellCheck": false  // Sublime's built-in spell_check already covers this
+					}
+				}
+			}
+		}
+	}
+}

@@ -31,7 +31,7 @@ cd ~/dotfiles
 | Claude Code | AI coding agent |
 | Neovim | Terminal editor |
 | VS Code | Visual editor |
-| Sublime Text | Lightweight editor |
+| Sublime Text | Lightweight editor + Markdown (MarkdownEditing, MarkdownPreview + LiveReload, LSP-marksman, Harper grammar via LSP), Kognic color scheme |
 | Ghostty | Terminal emulator |
 | Docker | Containers |
 | tmux | Session persistence |
@@ -154,7 +154,8 @@ After signing in to Logi Options+, the MX Master 3S button assignments do not al
 │   ├── ghostty/config      → ~/.config/ghostty/config
 │   ├── karabiner/          → ~/.config/karabiner/
 │   ├── nvim/               → ~/.config/nvim/
-│   ├── vscode/settings.json → ~/Library/.../settings.json
+│   ├── vscode/settings.json → ~/Library/.../settings.json (+ extensions.txt, installed by install.sh)
+│   ├── sublime/User/       → ~/Library/Application Support/Sublime Text/Packages/User
 │   ├── claude/             → ~/.claude/ (individual files)
 │   └── claude/commands/    → ~/.claude/commands/ (global slash commands, e.g. /expand)
 ├── docs/                   # Documentation and reference data

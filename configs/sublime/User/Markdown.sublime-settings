@@ -1,0 +1,14 @@
+{
+	// Applies to .md files (MarkdownEditing's "Markdown" syntax)
+	"word_wrap": true,
+	"wrap_width": 0,  // 0 = wrap at window width
+	"line_numbers": true,
+	"gutter": true,
+	"spell_check": true,
+	"dictionary": "Packages/Language - English/en_US.dic",
+	"font_size": 15,
+	"line_padding_top": 2,
+	"line_padding_bottom": 2,
+	// Two trailing spaces = hard line break in Markdown
+	"trim_trailing_white_space_on_save": "none",
+}

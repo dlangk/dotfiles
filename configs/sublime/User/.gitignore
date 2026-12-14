@@ -1,0 +1,12 @@
+# Package Control runtime state
+Package Control.cache/
+Package Control.ca-*
+Package Control.last-run
+Package Control.merged-ca-bundle
+Package Control.system-ca-bundle
+Package Control.user-ca-bundle
+oscrypto-ca-bundle.crt
+*.last-run
+# Session/cache files Sublime may drop here
+*.sublime_session
+*.cache

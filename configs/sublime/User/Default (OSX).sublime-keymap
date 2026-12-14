@@ -1,0 +1,9 @@
+[
+	// Markdown: render to browser (auto-reloads on save via LiveReload)
+	{
+		"keys": ["super+alt+p"],
+		"command": "markdown_preview",
+		"args": { "target": "browser", "parser": "markdown" },
+		"context": [{ "key": "selector", "operator": "equal", "operand": "text.html.markdown" }]
+	}
+]

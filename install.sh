@@ -48,6 +48,7 @@ echo "Installing CLI tools..."
 brew install python@3.13 uv node go gh git-lfs tree cmake make ffmpeg graphviz imagemagick slackdump jupyterlab ipython mosh nginx certbot neovim starship zoxide fzf zsh-autosuggestions tmux tailscale stockfish btop just coreutils eza
 brew install nmap mtr iperf3 jq doggo corelocationcli
 brew install stylua prettier clang-format  # Neovim formatter dependencies
+brew install marksman harper  # Markdown LSP + Harper grammar checker (Sublime LSP)
 
 # Pin python3 to 3.13 (jupyterlab may install newer Python as dependency)
 ln -sf /opt/homebrew/opt/python@3.13/bin/python3.13 /opt/homebrew/bin/python3
@@ -133,6 +134,7 @@ else
     echo "Installing Rust..."
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 fi
+rustup component add rust-src  # rust-analyzer: go-to-definition into std
 
 # Install Node.js tools
 echo "Installing Node.js tools..."
@@ -227,6 +229,12 @@ defaults write com.apple.finder ShowStatusBar -bool true
 defaults write com.apple.finder FXPreferredViewStyle -string Nlsv
 defaults write com.apple.finder FXEnableExtensionChangeWarning -bool false
 
+# Screenshots → ~/Pictures/Screenshots instead of Desktop
+mkdir -p "$HOME/Pictures/Screenshots"
+defaults write com.apple.screencapture location -string "$HOME/Pictures/Screenshots"
+ln -sfn "$HOME/Pictures/Screenshots" "$HOME/Desktop/Screenshots"  # shortcut on Desktop
+killall screencaptureui 2>/dev/null || true  # it caches the save location
+
 # Apply Dock and Finder changes immediately
 killall Dock 2>/dev/null || true
 killall Finder 2>/dev/null || true
@@ -283,8 +291,26 @@ ln -sfn "$DOTFILES/configs/claude/skills/CONVENTIONS.md" ~/.claude/skills/CONVEN
 for skill in "$DOTFILES"/configs/claude/skills/*/; do
     ln -sfn "${skill%/}" ~/.claude/skills/"$(basename "$skill")"
 done
+# Sublime Text: whole User/ dir is the repo (Package Control rewrites its settings in place,
+# which would break per-file symlinks). Package Control itself is bootstrapped by dropping its
+# package in Installed Packages/; it installs the rest of the list on next Sublime launch.
+# Gotcha: Sublime doesn't see edits made to these files from outside Sublime (through the symlink)
+# until a full quit (Cmd+Q) and relaunch; closing the window isn't enough.
+SUBL="$HOME/Library/Application Support/Sublime Text"
+mkdir -p "$SUBL/Packages" "$SUBL/Installed Packages"
+if [[ -d "$SUBL/Packages/User" && ! -L "$SUBL/Packages/User" ]]; then
+    mv "$SUBL/Packages/User" "$SUBL/Packages/User.bak.$(date +%s)"
+fi
+ln -sfn "$DOTFILES/configs/sublime/User" "$SUBL/Packages/User"
+if [[ ! -f "$SUBL/Installed Packages/Package Control.sublime-package" ]]; then
+    curl -fsSL -o "$SUBL/Installed Packages/Package Control.sublime-package" \
+        https://github.com/wbond/package_control/releases/latest/download/Package.Control.sublime-package
+fi
 mkdir -p "$HOME/Library/Application Support/Code/User"
 ln -sf "$DOTFILES/configs/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
+if command -v code &> /dev/null; then
+    grep -vE '^\s*(#|$)' "$DOTFILES/configs/vscode/extensions.txt" | xargs -n1 code --install-extension --force >/dev/null
+fi
 ln -sf "$DOTFILES/configs/karabiner" ~/.config/karabiner
 
 # Set up fzf keybindings

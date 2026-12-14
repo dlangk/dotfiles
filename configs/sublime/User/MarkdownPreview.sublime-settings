@@ -1,0 +1,5 @@
+{
+	// Local python-markdown only — the "github" parser would upload documents to the GitHub API
+	"enabled_parsers": ["markdown"],
+	"enable_autoreload": true,
+}

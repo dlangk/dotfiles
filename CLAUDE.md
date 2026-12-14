@@ -25,7 +25,8 @@ When asked to guide through setup:
 │   ├── ghostty/config      → ~/.config/ghostty/config
 │   ├── karabiner/          → ~/.config/karabiner/
 │   ├── nvim/               → ~/.config/nvim/
-│   ├── vscode/settings.json → ~/Library/.../settings.json
+│   ├── vscode/settings.json → ~/Library/.../settings.json (+ extensions.txt, installed by install.sh)
+│   ├── sublime/User/       → ~/Library/Application Support/Sublime Text/Packages/User
 │   ├── claude/             → ~/.claude/ (individual files)
 │   ├── claude/commands/    → ~/.claude/commands/ (global slash commands, e.g. /expand)
 │   └── claude/skills/      → ~/.claude/skills/<name>/ (one symlink per skill; synced/ stays local)
@@ -81,7 +82,7 @@ Before answering questions about hardware, network, or connected devices, read t
 ## Common Tasks
 
 - **Add alias:** Edit configs/zshrc, add to appropriate section
-- **Change theme colors:** Update configs/ghostty/config, configs/starship.toml, and nvim colorscheme for consistency
+- **Change theme colors:** Update configs/ghostty/themes/kognic, configs/starship.toml, nvim colorscheme, and configs/sublime/User/Kognic.sublime-color-scheme for consistency
 - **Add nvim plugin:** Create new file in configs/nvim/lua/plugins/ returning plugin spec
 - **Add new config file:** Create in configs/, add symlink to install.sh
 - **Add Claude skill:** Create configs/claude/skills/<name>/SKILL.md (follow configs/claude/skills/CONVENTIONS.md), re-run install.sh to symlink it

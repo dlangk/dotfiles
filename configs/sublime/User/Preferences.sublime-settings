@@ -1,0 +1,26 @@
+{
+	// Kognic theme — matches Ghostty (configs/ghostty/themes/kognic), Starship and Neovim
+	"color_scheme": "Kognic.sublime-color-scheme",
+	"theme": "Adaptive.sublime-theme",
+
+	"font_face": "JetBrainsMono Nerd Font Mono",
+	"font_size": 12,
+	"font_options": ["no_liga", "no_calt"],
+
+	"highlight_line": true,
+	"caret_style": "phase",
+	"translate_tabs_to_spaces": true,
+	"ensure_newline_at_eof_on_save": true,
+	"trim_trailing_white_space_on_save": "all",
+	"hot_exit": "always",
+	"remember_open_files": true,
+	"ignored_packages":
+	[
+		"Vintage",
+	],
+	"index_files": true,
+	"added_words":
+	[
+		"Automatability"
+	],
+}

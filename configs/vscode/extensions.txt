@@ -1,0 +1,7 @@
+# VS Code extensions installed by install.sh (one ID per line)
+# Rust: language server, debugger, Cargo.toml, crate versions, inline diagnostics
+rust-lang.rust-analyzer
+vadimcn.vscode-lldb
+tamasfe.even-better-toml
+fill-labs.dependi
+usernamehw.errorlens
