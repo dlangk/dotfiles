@@ -70,7 +70,6 @@ brew install --cask \
     whatsapp \
     slack \
     google-chrome \
-    karabiner-elements \
     spotify \
     1password \
     logi-options-plus \
@@ -278,6 +277,8 @@ ln -sf "$DOTFILES/configs/ghostty" ~/.config/ghostty
 ln -sf "$DOTFILES/configs/nvim" ~/.config/nvim
 mkdir -p ~/.ssh
 ln -sf "$DOTFILES/configs/ssh_config" ~/.ssh/config
+ln -sf "$DOTFILES/configs/aider/aider.conf.yml" ~/.aider.conf.yml
+ln -sf "$DOTFILES/configs/aider/model.metadata.json" ~/.aider.model.metadata.json
 chmod 600 ~/.ssh/config
 mkdir -p ~/.claude
 ln -sf "$DOTFILES/configs/claude/CLAUDE.md" ~/.claude/CLAUDE.md
@@ -311,7 +312,6 @@ ln -sf "$DOTFILES/configs/vscode/settings.json" "$HOME/Library/Application Suppo
 if command -v code &> /dev/null; then
     grep -vE '^\s*(#|$)' "$DOTFILES/configs/vscode/extensions.txt" | xargs -n1 code --install-extension --force >/dev/null
 fi
-ln -sf "$DOTFILES/configs/karabiner" ~/.config/karabiner
 
 # Set up fzf keybindings
 if [[ -f "$(brew --prefix)/opt/fzf/install" ]]; then

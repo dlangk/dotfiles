@@ -23,10 +23,10 @@ When asked to guide through setup:
 │   ├── ssh_config          → ~/.ssh/config
 │   ├── starship.toml       → ~/.config/starship.toml
 │   ├── ghostty/config      → ~/.config/ghostty/config
-│   ├── karabiner/          → ~/.config/karabiner/
 │   ├── nvim/               → ~/.config/nvim/
 │   ├── vscode/settings.json → ~/Library/.../settings.json (+ extensions.txt, installed by install.sh)
 │   ├── sublime/User/       → ~/Library/Application Support/Sublime Text/Packages/User
+│   ├── aider/              → ~/.aider.conf.yml, ~/.aider.model.metadata.json (local Qwen via oMLX)
 │   ├── claude/             → ~/.claude/ (individual files)
 │   ├── claude/commands/    → ~/.claude/commands/ (global slash commands, e.g. /expand)
 │   └── claude/skills/      → ~/.claude/skills/<name>/ (one symlink per skill; synced/ stays local)

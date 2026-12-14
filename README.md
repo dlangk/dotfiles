@@ -101,7 +101,6 @@ cd ~/dotfiles
 | KeepingYouAwake | Prevent sleep |
 | LM Studio | Local AI |
 | qlmarkdown | Quick Look markdown preview |
-| Karabiner-Elements | Keyboard customization (§ → F18) |
 | Raycast | Launcher & productivity |
 | Stockfish | Chess engine (CLI) |
 | Superhuman | Email |
@@ -152,10 +151,10 @@ After signing in to Logi Options+, the MX Master 3S button assignments do not al
 │   ├── ssh_config          → ~/.ssh/config
 │   ├── starship.toml       → ~/.config/starship.toml
 │   ├── ghostty/config      → ~/.config/ghostty/config
-│   ├── karabiner/          → ~/.config/karabiner/
 │   ├── nvim/               → ~/.config/nvim/
 │   ├── vscode/settings.json → ~/Library/.../settings.json (+ extensions.txt, installed by install.sh)
 │   ├── sublime/User/       → ~/Library/Application Support/Sublime Text/Packages/User
+│   ├── aider/              → ~/.aider.conf.yml, ~/.aider.model.metadata.json (local Qwen via oMLX)
 │   ├── claude/             → ~/.claude/ (individual files)
 │   └── claude/commands/    → ~/.claude/commands/ (global slash commands, e.g. /expand)
 ├── docs/                   # Documentation and reference data

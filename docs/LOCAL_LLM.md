@@ -10,6 +10,7 @@ MacBook Pro M5 Max, 128 GB unified memory, 614 GB/s. ~110 GB usable for weights 
 |------|------|---------|
 | LM Studio | Day-to-day inference UI + OpenAI-compatible server on :1234. MLX engine preferred (faster than GGUF on M5). | `/Applications`, CLI at `~/.lmstudio/bin/lms` |
 | mlx-lm | Scripted inference and research on raw weights | pulled in per-script by `uv run` (inline deps) |
+| **oMLX** | Default server since 2026-12-12. Menu-bar app, OpenAI-compatible on :8000, multi-token prediction. Serves `~/models`; per-model settings in `~/.omlx/model_settings.json` | `/Applications/oMLX.app` (official DMG: ships the Metal kernels precompiled; Homebrew needs full Xcode for them) |
 | `hf` CLI | Download original checkpoints from Hugging Face | `uv tool install huggingface_hub` |
 | MTPLX | Optional Apache-2.0 server that uses Qwen's multi-token-prediction head; 2–3× decode speed on dense Qwen 3.8 | https://github.com/youssofal/MTPLX |
 
@@ -19,6 +20,7 @@ Token for gated/rate-limited downloads: `~/.huggingface_token` (use `HF_TOKEN=$(
 
 | Model | Where | Size | Role |
 |-------|-------|------|------|
+| **Qwen4-35B-A3B** oQ8e-mtp | oMLX (`~/models/Qwen4-35B-A3B-oQ8e-mtp`) | 62 GB | Daily driver from 2026-12-12. MoE, 3B active. About 49 tok/s with MTP (77% draft acceptance). Its tokenizer code needs `trust_remote_code`: checked identical to `Qwen/Qwen4-35B-A3B` on 2026-12-12. Not loadable in mlx-lm 0.32.2 (PR #2140) or llama.cpp yet |
 | **Qwen3.8-27B** 8-bit MLX | LM Studio (`qwen3.8-27b-mlx`) | 29.5 GB | Default for coding and general use. Best dense model ≤30B by independent eval (Krafton: SWE-bench Verified 74.6, GPQA 89.7). Dense, so ~20 tok/s in LM Studio, 50–65 with MTPLX. |
 | **Qwen3.8-27B** BF16 | `~/dev/learning/transformers/models/` | 55.6 GB | Research copy, unquantized. See "Research weights" below. |
 | Qwen3.8-Flash-Next 125B-A6B | not installed | 112 GB MLX 4-bit / 102 GB GGUF IQ4_NL | Strongest open model that fits. LM Studio's llama.cpp runtime ≥2.31 loads the GGUF; its MLX engine cannot (Nov 2026). Fast path is MTPLX. License is Qwen Community 1.0: fine for local/internal use, commercial assistant products need a licence from Alibaba. |
@@ -100,3 +102,7 @@ Previous evaluation April 2026 (Gemma 4 26B-A4B + Qwen 3.5 27B). Model landscape
 Candidates not chosen this round: Ornith-1.5-122B (Qwen3.5-122B fine-tune, MIT, 70 GB MLX 4-bit, vendor-only
 benchmarks that claim to beat Flash-Next — worth an A/B), Nemotron 3.5 Super-VL 120B-A12B (fits, scores below
 the 27B), Muse-Glimmer-30B (dense Meta model, slightly below Qwen3.8-27B).
+
+### Aider with Qwen4 (default since 2026-12-12)
+
+`~/.aider.conf.yml` and `~/.aider.model.metadata.json` are symlinked from `configs/aider/`. With oMLX running, plain `aider` uses Qwen4 on :8000. To use LM Studio instead, pass `--model openai/qwen3.8-27b-mlx --openai-api-base http://localhost:1234/v1`.

@@ -128,8 +128,10 @@ for skill in "$DOTFILES"/configs/claude/skills/*/; do
     check_symlink "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
 done
 check_symlink "$DOTFILES/configs/ssh_config" "$HOME/.ssh/config"
-check_symlink "$DOTFILES/configs/karabiner" "$HOME/.config/karabiner"
 check_symlink "$DOTFILES/configs/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
+check_symlink "$DOTFILES/configs/sublime/User" "$HOME/Library/Application Support/Sublime Text/Packages/User"
+check_symlink "$DOTFILES/configs/aider/aider.conf.yml" "$HOME/.aider.conf.yml"
+check_symlink "$DOTFILES/configs/aider/model.metadata.json" "$HOME/.aider.model.metadata.json"
 
 # Check ssh config.local (machine-specific host IPs, not in repo)
 if [[ -f "$HOME/.ssh/config.local" ]]; then

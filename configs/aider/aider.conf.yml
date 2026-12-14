@@ -1,0 +1,7 @@
+# Aider defaults: local Qwen4 served by oMLX (see docs/LOCAL_LLM.md).
+# Start the server first: the oMLX menu-bar app, or `~/.omlx/bin/omlx serve --model-dir ~/models`.
+model: openai/Qwen4-35B-A3B-oQ8e-mtp
+openai-api-base: http://localhost:8000/v1
+openai-api-key: local          # oMLX needs no key; aider wants one set
+edit-format: diff
+model-metadata-file: ~/.aider.model.metadata.json
