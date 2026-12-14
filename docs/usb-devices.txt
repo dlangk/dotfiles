@@ -4,3 +4,10 @@
 10473:2441 Hollyland Lark M2 (charging case)
 3034:33107 Belkin Pro TB4 Dock — Gigabit Ethernet (Realtek RTL8153)
 1507:1892 Belkin Pro TB4 Dock — Card Reader (Genesys Logic)
+1133:2142 Logitech BRIO (webcam)
+1133:50004 Logitech MX Creative Keypad
+1133:51457 Logitech Litra Beam
+1293:109 Belkin Pro TB4 Dock
+1293:20208 Belkin Pro TB4 Dock — USB Audio
+9992:6 Audient EVO 4 (USB audio interface)
+1452:4372 Apple Studio Display
