@@ -84,7 +84,7 @@ alias ask="ask-anthropic"
 
 ## Aider (offline coding agent) --------------------------------
 # Connects to LM Studio's local API (must have model loaded)
-alias aid='OPENAI_API_BASE=http://localhost:1234/v1 OPENAI_API_KEY=dummy aider --model openai/qwen3.5-27b --edit-format diff --no-show-model-warnings --map-tokens 2048'
+alias aid='OPENAI_API_BASE=http://localhost:1234/v1 OPENAI_API_KEY=dummy aider --model openai/qwen4-35b-a3b-oq8e-mtp --edit-format diff --no-show-model-warnings --map-tokens 2048'
 
 ## Git ---------------------------------------------------------
 # Short aliases for common git operations
