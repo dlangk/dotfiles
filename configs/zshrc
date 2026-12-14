@@ -72,6 +72,9 @@ unsetopt LIST_BEEP
 # Claude Code must run on the claude.ai login, not the API key, or the
 # organisation's MCP connectors (Kognic API Docs etc.) are never loaded.
 alias claude='env -u ANTHROPIC_API_KEY claude'
+# Web searches per session. The default (200) runs out on a research day
+# with several parallel agents; hitting it mid-task leaves half-verified work.
+export CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION=1000
 # cc: Skip permission prompts for faster iteration (use in trusted repos)
 # cl: Standard claude with permission prompts
 # ask: Quick CLI queries via Anthropic API (go install github.com/dlangk/ask-anthropic@latest)

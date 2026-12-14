@@ -10,5 +10,8 @@ Host dl-server
     IdentitiesOnly yes
 
 Host *
+    # Prefer post-quantum key exchange. macOS's /etc/ssh/crypto.conf otherwise
+    # moves ecdh-sha2-nistp256 to the front; first value read wins, so this overrides it.
+    KexAlgorithms ^mlkem768x25519-sha256,sntrup761x25519-sha512
     AddKeysToAgent yes
     IdentityFile ~/.ssh/id_ed25519
