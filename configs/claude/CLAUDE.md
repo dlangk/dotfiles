@@ -40,3 +40,9 @@ After making code changes:
 - Terminal: Ghostty
 - Editor: Neovim, VS Code
 - Dotfiles: ~/dotfiles (symlinked configs)
+
+## Reporting work to the management system
+Outside `~/kognic/management-system`: when a session's work belongs to one of the themes listed by `kms themes`
+(Kognic projects), report it after meaningful steps (a finding, a decision, a draft, something shipped) with
+`kms log <theme> "<one line: what moved, with a path>"`. A few lines per session, not every action. Never copy
+Kognic content into a non-Kognic repo (for example writing or blog projects); the command only writes one line inward.
